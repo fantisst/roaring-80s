@@ -86,8 +86,8 @@ deployed URL. This is a property of the upstream service, not of the code.
 
 ## Services it depends on, and their limits
 
-**Poster copy** runs through `caffeineai-inference-client` inside
-`src/backend/mixins/inference-api.mo`, open to anonymous callers. It keeps one
+**Poster copy** runs in `src/backend/mixins/inference-api.mo`, open to
+anonymous callers. It keeps one
 hourly window of 60 accepted generations shared by *every* caller. Anonymous
 visitors share a single principal, so the per-caller cooldown in that file does
 not apply to them.
@@ -113,13 +113,10 @@ and shows the remaining seconds on Print, New variant and Retry.
 
 ### Third-party code this project builds on
 
-Required disclosure, not an endorsement. The initial project skeleton came from
-a generated starter, and these libraries are load-bearing: the frontend's actor
-and Internet Identity plumbing is `@caffeineai/core-infrastructure` and
-`@caffeineai/object-storage`; the canister uses `caffeineai-inference-client`
-for the language-model call and `caffeineai-authorization`, `caffeineai-oql` and
-`caffeineai-user-approval` for access control. `caffeine.toml` is the build
-manifest the hosting platform reads. See `package.json` and `mops.toml`.
+The original Caffeine draft included the printer interface, image generation and
+canvas layout. The Kiro work covers print retries, rate-limit feedback, download
+readiness and the mobile and desktop layout. Dependencies are listed in
+[`src/frontend/package.json`](src/frontend/package.json) and [`mops.toml`](mops.toml).
 
 ## License
 

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="MP-84 printer">
+  <rect width="32" height="32" rx="5" fill="#171126"/>
+  <path fill="#eee2c3" d="M9 3h14v8H9z"/>
+  <path fill="#aea48f" d="M4 10h24v13H4z"/>
+  <path fill="#322c40" d="M7 17h18v3H7z"/>
+  <path fill="#f3e7d0" d="M9 19h14v10H9z"/>
+  <path fill="#ce4c87" d="M11 21h10v2H11z"/>
+  <path fill="#559da8" d="M11 25h7v1H11z"/>
+  <path fill="#c7ff9a" d="M23 12h2v2h-2z"/>
+</svg>
