@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "spec": {
+    "id": "jam-retry",
+    "kind": "interactive",
+    "goal": "src/frontend/src/lib/posterCopy.ts:133 When the image service is busy the printer jams and shows a readable busy message with Retry",
+    "requirementIndexes": [],
+    "acceptanceCriteriaIndexes": [],
+    "steps": [
+      "Type laser city into the What's the feature? field and press Print",
+      "Press Retry"
+    ],
+    "checks": [
+      {
+        "afterStep": 0,
+        "expectText": "Paper jam"
+      },
+      {
+        "afterStep": 0,
+        "expectRole": {
+          "role": "button",
+          "name": "Retry"
+        }
+      },
+      {
+        "afterStep": 0,
+        "assert": "The jam message tells the visitor the press is busy and to wait before pressing Retry"
+      },
+      {
+        "afterStep": 1,
+        "expectText": "Paper jam"
+      }
+    ],
+    "mocks": {
+      "inference": [
+        {
+          "match": "laser city",
+          "reply": "{\"headline\":\"LASER CITY\",\"subtitle\":\"The grid never sleeps\",\"tagline\":\"Coming soon\",\"palette\":[\"#d94f8a\",\"#4fb3c9\",\"#e8c14f\"],\"motif\":\"grid\",\"scene\":\"a chrome city skyline with laser beams over a grid horizon\"}"
+        }
+      ],
+      "http": [
+        {
+          "url": "https://image.pollinations.ai/",
+          "status": 429,
+          "body": "Too Many Requests"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,526 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("/assets/fonts/SpaceGrotesk.woff2") format("woff2");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/assets/fonts/JetBrainsMono.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  /* "Midnight Feature" — dark only; .dark mirrors :root */
+  :root {
+    /* CJK fallback keeps Chinese titles legible and heavy */
+    --font-cjk: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC",
+      "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei";
+    --font-display: "Bricolage Grotesque", var(--font-cjk), sans-serif;
+    --font-body: "Space Grotesk", var(--font-cjk), sans-serif;
+    --font-mono: "JetBrains Mono", var(--font-cjk), monospace;
+    --radius: 0.125rem;
+
+    --background: 0.14 0.03 270;
+    --foreground: 0.92 0.03 85;
+    --card: 0.19 0.035 272;
+    --card-foreground: 0.92 0.03 85;
+    --popover: 0.22 0.04 272;
+    --popover-foreground: 0.92 0.03 85;
+
+    --primary: 0.64 0.17 2;
+    --primary-foreground: 0.13 0.03 270;
+
+    --secondary: 0.27 0.045 272;
+    --secondary-foreground: 0.9 0.03 85;
+    --muted: 0.23 0.035 272;
+    --muted-foreground: 0.72 0.03 260;
+
+    --accent: 0.78 0.1 205;
+    --accent-foreground: 0.13 0.03 270;
+
+    --destructive: 0.62 0.19 28;
+    --destructive-foreground: 0.97 0.02 85;
+
+    --success: 0.76 0.13 160;
+    --success-foreground: 0.13 0.03 270;
+    --warning: 0.83 0.13 80;
+    --warning-foreground: 0.13 0.03 270;
+
+    --border: 0.35 0.05 272;
+    --input: 0.3 0.045 272;
+    --ring: 0.78 0.1 205;
+
+    --chart-1: 0.64 0.17 2;
+    --chart-2: 0.78 0.1 205;
+    --chart-3: 0.83 0.13 80;
+    --chart-4: 0.7 0.15 45;
+    --chart-5: 0.55 0.15 300;
+
+    --sidebar: 0.17 0.035 272;
+    --sidebar-foreground: 0.92 0.03 85;
+    --sidebar-primary: 0.64 0.17 2;
+    --sidebar-primary-foreground: 0.13 0.03 270;
+    --sidebar-accent: 0.27 0.045 272;
+    --sidebar-accent-foreground: 0.9 0.03 85;
+    --sidebar-border: 0.35 0.05 272;
+    --sidebar-ring: 0.78 0.1 205;
+
+    /* Faded film-title inks (legacy neon-* names kept for components) */
+    --neon-pink: 0.64 0.17 2;
+    --neon-cyan: 0.78 0.1 205;
+    --neon-yellow: 0.83 0.13 80;
+    --neon-orange: 0.7 0.15 45;
+    --neon-violet: 0.55 0.15 300;
+    --chrome-hi: 0.95 0.02 220;
+    --chrome-mid: 0.72 0.05 230;
+    --chrome-low: 0.34 0.06 265;
+    --chrome-horizon: 0.74 0.13 55;
+    --chrome-earth: 0.42 0.06 50;
+    --printer-body: 0.86 0.03 85;
+    --printer-shade: 0.7 0.04 78;
+    --printer-ink: 0.28 0.03 70;
+    --paper: 0.94 0.025 88;
+    --jam-red: 0.6 0.19 28;
+
+    /* Hard-banded "gradients": no smooth glows, only stepped colour stops */
+    --gradient-rainbow: linear-gradient(
+      90deg,
+      oklch(0.64 0.17 2) 0 33.33%,
+      oklch(0.83 0.13 80) 33.33% 66.66%,
+      oklch(0.78 0.1 205) 66.66% 100%
+    );
+    --gradient-chrome: linear-gradient(
+      180deg,
+      oklch(0.34 0.06 265) 0 18%,
+      oklch(0.72 0.05 230) 18% 36%,
+      oklch(0.95 0.02 220) 36% 52%,
+      oklch(0.74 0.13 55) 52% 56%,
+      oklch(0.42 0.06 50) 56% 74%,
+      oklch(0.66 0.06 60) 74% 100%
+    );
+    --gradient-sunset: linear-gradient(
+      180deg,
+      oklch(0.83 0.13 80) 0 30%,
+      oklch(0.7 0.15 45) 30% 62%,
+      oklch(0.64 0.17 2) 62% 100%
+    );
+    --gradient-night: linear-gradient(
+      180deg,
+      oklch(0.14 0.03 270) 0 60%,
+      oklch(0.17 0.04 285) 60% 100%
+    );
+    --noise-url: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+
+  .dark {
+    --background: 0.14 0.03 270;
+    --foreground: 0.92 0.03 85;
+    --card: 0.19 0.035 272;
+    --card-foreground: 0.92 0.03 85;
+    --popover: 0.22 0.04 272;
+    --popover-foreground: 0.92 0.03 85;
+    --primary: 0.64 0.17 2;
+    --primary-foreground: 0.13 0.03 270;
+    --secondary: 0.27 0.045 272;
+    --secondary-foreground: 0.9 0.03 85;
+    --muted: 0.23 0.035 272;
+    --muted-foreground: 0.72 0.03 260;
+    --accent: 0.78 0.1 205;
+    --accent-foreground: 0.13 0.03 270;
+    --destructive: 0.62 0.19 28;
+    --destructive-foreground: 0.97 0.02 85;
+    --success: 0.76 0.13 160;
+    --success-foreground: 0.13 0.03 270;
+    --warning: 0.83 0.13 80;
+    --warning-foreground: 0.13 0.03 270;
+    --border: 0.35 0.05 272;
+    --input: 0.3 0.045 272;
+    --ring: 0.78 0.1 205;
+    --chart-1: 0.64 0.17 2;
+    --chart-2: 0.78 0.1 205;
+    --chart-3: 0.83 0.13 80;
+    --chart-4: 0.7 0.15 45;
+    --chart-5: 0.55 0.15 300;
+    --sidebar: 0.17 0.035 272;
+    --sidebar-foreground: 0.92 0.03 85;
+    --sidebar-primary: 0.64 0.17 2;
+    --sidebar-primary-foreground: 0.13 0.03 270;
+    --sidebar-accent: 0.27 0.045 272;
+    --sidebar-accent-foreground: 0.9 0.03 85;
+    --sidebar-border: 0.35 0.05 272;
+    --sidebar-ring: 0.78 0.1 205;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    /* Sparse pixel starfield (two offset square-dot layers) — no glows */
+    background-image: radial-gradient(
+        oklch(0.92 0.03 85 / 0.55) 0.75px,
+        transparent 1px
+      ), radial-gradient(oklch(0.78 0.1 205 / 0.35) 0.75px, transparent 1px);
+    background-size: 97px 89px, 53px 61px;
+    background-position: 0 0, 23px 37px;
+    background-attachment: fixed;
+  }
+  /* Film grain over the whole page */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    background-image: var(--noise-url);
+    opacity: 0.09;
+    mix-blend-mode: overlay;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+  }
+  ::selection {
+    background: oklch(var(--primary));
+    color: oklch(var(--primary-foreground));
+  }
+}
+
+@layer utilities {
+  .transition-smooth {
+    transition-property: color, background-color, border-color,
+      text-decoration-color, fill, stroke, outline-color, opacity, box-shadow,
+      transform, filter, backdrop-filter;
+    transition-duration: 0.3s;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Misregistered print text: hard offset ink ghosts, zero blur */
+  .neon-text,
+  .misregister {
+    color: oklch(var(--foreground));
+    text-shadow: -2px 0 0 oklch(var(--neon-pink) / 0.85), 2px 1px 0
+      oklch(var(--neon-cyan) / 0.75);
+  }
+  .neon-text-cyan {
+    color: oklch(var(--neon-cyan));
+    text-shadow: -2px 0 0 oklch(var(--neon-pink) / 0.7), 2px 1px 0
+      oklch(var(--background));
+  }
+  .neon-text-yellow {
+    color: oklch(var(--neon-yellow));
+    text-shadow: -2px 0 0 oklch(var(--neon-pink) / 0.7), 2px 1px 0
+      oklch(var(--neon-cyan) / 0.6);
+  }
+
+  /* 80s chrome title: hard-banded metal fill + extruded hard drop, no glow */
+  .chrome-text {
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    background-image: var(--gradient-chrome);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-stroke: 1px oklch(var(--chrome-hi) / 0.7);
+    filter: drop-shadow(2px 2px 0 oklch(var(--neon-pink) / 0.9))
+      drop-shadow(-1px 0 0 oklch(var(--neon-cyan) / 0.7))
+      drop-shadow(0 3px 0 oklch(0.08 0.03 270));
+  }
+
+  /* Old-TV colour bleed: horizontal chroma smear on images/blocks */
+  .color-bleed {
+    filter: saturate(0.85) contrast(1.05)
+      drop-shadow(1.5px 0 0 oklch(var(--neon-pink) / 0.45))
+      drop-shadow(-1.5px 0 0 oklch(var(--neon-cyan) / 0.4));
+  }
+
+  /* Grain overlay (absolute; parent must be relative) */
+  .grain::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: var(--noise-url);
+    opacity: 0.22;
+    mix-blend-mode: overlay;
+    z-index: 1;
+  }
+  .noise-bg {
+    background-image: var(--noise-url);
+  }
+
+  /* Hard outlines (legacy neon-ring names) — double ink line, no glow */
+  .neon-ring-pink {
+    box-shadow: 0 0 0 2px oklch(var(--neon-pink)), 3px 3px 0 2px
+      oklch(var(--neon-cyan) / 0.5);
+  }
+  .neon-ring-cyan {
+    box-shadow: 0 0 0 2px oklch(var(--neon-cyan)), 3px 3px 0 2px
+      oklch(var(--neon-pink) / 0.45);
+  }
+
+  /* Faded three-ink stripe */
+  .rainbow-stripe {
+    background-image: var(--gradient-rainbow);
+    filter: saturate(0.8);
+  }
+  .rainbow-stripe-diagonal {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      oklch(var(--neon-pink)) 0 10px,
+      oklch(var(--neon-yellow)) 10px 20px,
+      oklch(var(--neon-cyan)) 20px 30px
+    );
+  }
+
+  /* Laser sweep: a single hard 1px beam line */
+  .laser-line {
+    height: 1px;
+    background: oklch(var(--neon-pink));
+    box-shadow: 0 1px 0 oklch(var(--neon-cyan) / 0.6);
+  }
+  .laser-sweep {
+    animation: laser-sweep 4.5s steps(30, end) infinite;
+  }
+
+  /* Starfield block (for stage backdrops) */
+  .starfield {
+    background-color: oklch(var(--background));
+    background-image: radial-gradient(
+        oklch(0.95 0.02 85 / 0.8) 0.8px,
+        transparent 1.1px
+      ), radial-gradient(oklch(0.78 0.1 205 / 0.5) 0.8px, transparent 1.1px);
+    background-size: 41px 37px, 23px 29px;
+    background-position: 0 0, 11px 17px;
+  }
+
+  /* CRT scanlines overlay (absolute; parent relative) */
+  .scanlines::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: repeating-linear-gradient(
+      0deg,
+      oklch(0 0 0 / 0.28) 0 1px,
+      transparent 1px 3px
+    );
+    mix-blend-mode: multiply;
+    z-index: 2;
+  }
+  .pixel-dots {
+    background-image: radial-gradient(
+      oklch(1 0 0 / 0.12) 1px,
+      transparent 1.5px
+    );
+    background-size: 4px 4px;
+  }
+  .pixelated {
+    image-rendering: pixelated;
+  }
+
+  /* Perspective grid horizon — faded magenta lines */
+  .retro-grid {
+    background-image: linear-gradient(
+        oklch(var(--neon-pink) / 0.65) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        90deg,
+        oklch(var(--neon-pink) / 0.65) 1px,
+        transparent 1px
+      );
+    background-size: 32px 32px;
+    transform: perspective(200px) rotateX(55deg);
+    transform-origin: top center;
+  }
+
+  /* Vintage printer: aged beige plastic, hard bevels, no soft highlights */
+  .printer-body {
+    position: relative;
+    background-color: oklch(var(--printer-body));
+    background-image: var(--noise-url);
+    background-blend-mode: multiply;
+    color: oklch(var(--printer-ink));
+    border-radius: 0.5rem 0.5rem 0.25rem 0.25rem;
+    box-shadow: inset 0 2px 0 oklch(0.95 0.02 85), inset 0 -6px 0
+      oklch(var(--printer-shade)), 0 8px 0 oklch(0.09 0.03 270), 8px 14px 0
+      oklch(0 0 0 / 0.45);
+  }
+  .printer-slot {
+    background: oklch(0.09 0.03 270);
+    box-shadow: inset 0 3px 0 oklch(0 0 0 / 0.8), 0 1px 0 oklch(0.95 0.02 85);
+    border-radius: 1px;
+  }
+  .paper-sheet {
+    position: relative;
+    background-color: oklch(var(--paper));
+    box-shadow: 0 0 0 1px oklch(0 0 0 / 0.2), 6px 8px 0 oklch(0 0 0 / 0.4);
+  }
+  .paper-perforation {
+    background-image: radial-gradient(
+      circle,
+      oklch(var(--background)) 3px,
+      transparent 3.5px
+    );
+    background-size: 14px 14px;
+    background-repeat: repeat-y;
+  }
+
+  /* Printer jam / error state */
+  .printer-jam {
+    animation: jam-shake 0.3s steps(2, end) 3;
+  }
+  .jam-stripe {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      oklch(var(--jam-red)) 0 8px,
+      oklch(0.13 0.03 270) 8px 16px
+    );
+  }
+  .jam-panel {
+    background-color: oklch(var(--printer-ink));
+    color: oklch(var(--warning));
+    font-family: var(--font-mono);
+    border: 2px solid oklch(var(--jam-red));
+    box-shadow: 3px 3px 0 oklch(0 0 0 / 0.5);
+  }
+  /* Cooldown, not an error: same panel in faded amber instead of jam red */
+  .cooling-stripe {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      oklch(var(--neon-yellow)) 0 8px,
+      oklch(0.13 0.03 270) 8px 16px
+    );
+    filter: saturate(0.8);
+  }
+  .cool-panel {
+    background-color: oklch(var(--printer-ink));
+    color: oklch(var(--warning));
+    font-family: var(--font-mono);
+    border: 2px solid oklch(var(--neon-yellow));
+    box-shadow: 3px 3px 0 oklch(0 0 0 / 0.5);
+  }
+  .led-red {
+    background: oklch(var(--jam-red));
+    box-shadow: 0 0 0 1px oklch(0.2 0.05 28);
+  }
+  .led-green {
+    background: oklch(var(--success));
+    box-shadow: 0 0 0 1px oklch(0.25 0.05 160);
+  }
+  .led-amber {
+    background: oklch(var(--neon-yellow));
+    box-shadow: 0 0 0 1px oklch(0.3 0.06 80);
+  }
+
+  /* Pixel-stepped chunky border */
+  .pixel-border {
+    border: 0;
+    border-radius: 0;
+    box-shadow: -4px 0 0 0 oklch(var(--border)), 4px 0 0 0 oklch(var(--border)),
+      0 -4px 0 0 oklch(var(--border)), 0 4px 0 0 oklch(var(--border));
+  }
+
+  /* Chunky arcade button: hard offset, presses down, no glow */
+  .btn-arcade {
+    font-family: var(--font-mono);
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border-radius: 2px;
+    box-shadow: 0 5px 0 oklch(0.38 0.12 2), 4px 9px 0 oklch(0 0 0 / 0.45);
+    transition-property: transform, box-shadow, filter;
+    transition-duration: 0.12s;
+    transition-timing-function: steps(2, end);
+  }
+  .btn-arcade:hover {
+    filter: brightness(1.08) saturate(1.1);
+  }
+  .btn-arcade:active {
+    transform: translateY(4px);
+    box-shadow: 0 1px 0 oklch(0.38 0.12 2), 2px 3px 0 oklch(0 0 0 / 0.45);
+  }
+  .btn-arcade:disabled {
+    filter: saturate(0.4) brightness(0.8);
+    cursor: not-allowed;
+  }
+
+  .label-mono {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  /* Paper feeding out of slot: line-stepped reveal */
+  .print-reveal {
+    animation: print-feed 3.2s steps(24, end) forwards;
+  }
+}
+
+@keyframes print-feed {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes laser-sweep {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  60%,
+  100% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+@keyframes jam-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(-3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .print-reveal {
+    animation: none;
+    clip-path: none;
+  }
+  .laser-sweep,
+  .printer-jam {
+    animation: none;
+  }
+}

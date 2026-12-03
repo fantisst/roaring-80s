@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "spec": {
+    "id": "print-poster",
+    "kind": "interactive",
+    "goal": "Print an AI poster for space cowboy without signing in; the press finishes with a poster (with Download and New variant) or a readable jam, never hanging",
+    "requirementIndexes": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      12,
+      13,
+      14
+    ],
+    "acceptanceCriteriaIndexes": [
+      0,
+      1,
+      2,
+      6,
+      7,
+      8,
+      9
+    ],
+    "steps": [
+      "Type space cowboy into the What's the feature? field and press Print"
+    ],
+    "checks": [
+      {
+        "afterStep": 0,
+        "expectRole": {
+          "role": "button",
+          "name": "Print"
+        }
+      },
+      {
+        "afterStep": 0,
+        "expectText": "Midnight Poster Press"
+      },
+      {
+        "afterStep": 0,
+        "assert": "Either a poster image with a large chrome-style title SPACE COWBOY appears inside the printer with grainy scanline texture and Download and New variant buttons beside it, or the printer shows a Paper jam with a readable message and Retry"
+      }
+    ],
+    "mocks": {
+      "inference": [
+        {
+          "match": "space cowboy",
+          "reply": "{\"headline\":\"SPACE COWBOY\",\"subtitle\":\"Ride the laser frontier\",\"tagline\":\"Coming this summer\",\"palette\":[\"#d94f8a\",\"#4fb3c9\",\"#e8c14f\"],\"motif\":\"stars\",\"scene\":\"a lone cowboy on a horse under a starfield above a glowing grid horizon\"}"
+        }
+      ]
+    }
+  }
+}

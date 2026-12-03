@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "spec": {
+    "id": "print-poster-main",
+    "kind": "interactive",
+    "goal": "A signed-in admin still sees the Approvals link and can start a print",
+    "requirementIndexes": [],
+    "acceptanceCriteriaIndexes": [],
+    "steps": [
+      "Sign in",
+      "Type 夏夜迈阿密 into the What's the feature? field and press Print"
+    ],
+    "checks": [
+      {
+        "afterStep": 0,
+        "expectText": "Approvals"
+      },
+      {
+        "afterStep": 1,
+        "expectRole": {
+          "role": "button",
+          "name": "Print"
+        }
+      }
+    ],
+    "mocks": {
+      "inference": [
+        {
+          "match": "夏夜迈阿密",
+          "reply": "{\"headline\":\"夏夜迈阿密\",\"subtitle\":\"霓虹海岸\",\"tagline\":\"今夏上映\",\"palette\":[\"#d94f8a\",\"#4fb3c9\",\"#e8c14f\"],\"motif\":\"palm\",\"scene\":\"palm trees on a beach at night under a starfield with a grid horizon\"}"
+        }
+      ]
+    }
+  }
+}

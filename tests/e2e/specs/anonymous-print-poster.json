@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "spec": {
+    "id": "anonymous-print-poster",
+    "kind": "interactive",
+    "goal": "A visitor who is not signed in prints a poster with the single Print button",
+    "requirementIndexes": [
+      14
+    ],
+    "acceptanceCriteriaIndexes": [
+      7
+    ],
+    "steps": [
+      "Type Roaring 80s disco night into the What's the feature? field and press Print"
+    ],
+    "checks": [
+      {
+        "afterStep": 0,
+        "expectRole": {
+          "role": "button",
+          "name": "Print"
+        }
+      },
+      {
+        "afterStep": 0,
+        "expectText": "Midnight Poster Press"
+      }
+    ]
+  }
+}

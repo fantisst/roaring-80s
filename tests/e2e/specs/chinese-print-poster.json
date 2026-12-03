@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "spec": {
+    "id": "chinese-print-poster",
+    "kind": "interactive",
+    "goal": "A visitor who types Chinese gets a poster printed",
+    "requirementIndexes": [
+      1
+    ],
+    "acceptanceCriteriaIndexes": [
+      3
+    ],
+    "steps": [
+      "Type 霓虹迪斯科之夜 into the What's the feature? field and press Print"
+    ],
+    "checks": [
+      {
+        "afterStep": 0,
+        "expectRole": {
+          "role": "button",
+          "name": "Print"
+        }
+      },
+      {
+        "afterStep": 0,
+        "assert": "The poster title or the jam message is in Chinese"
+      }
+    ]
+  }
+}

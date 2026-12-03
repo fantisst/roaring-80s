@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "spec": {
+    "id": "empty-input-rejected",
+    "kind": "interactive",
+    "goal": "Printing with an empty idea box is rejected with a clear message and the page stays usable",
+    "requirementIndexes": [],
+    "acceptanceCriteriaIndexes": [],
+    "steps": [
+      "Sign in",
+      "Press Print Poster with the idea box empty, which the app rejects"
+    ],
+    "checks": [
+      {
+        "afterStep": 0,
+        "expectText": "Roaring 80s"
+      },
+      {
+        "afterStep": 1,
+        "expectText": "Roaring 80s"
+      },
+      {
+        "afterStep": 1,
+        "assert": "A clear message tells the user to enter an idea first and no poster is printed"
+      }
+    ]
+  }
+}

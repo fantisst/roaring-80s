@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "spec": {
+    "id": "chinese-poster",
+    "kind": "interactive",
+    "goal": "Chinese input gets a Chinese poster title or a fully Chinese jam message",
+    "requirementIndexes": [
+      1
+    ],
+    "acceptanceCriteriaIndexes": [
+      3
+    ],
+    "steps": [
+      "Type 霓虹城市夜行 into the What's the feature? field and press Print"
+    ],
+    "checks": [
+      {
+        "afterStep": 0,
+        "expectRole": {
+          "role": "button",
+          "name": "Print"
+        }
+      },
+      {
+        "afterStep": 0,
+        "assert": "The poster title, or the jam message if the press jammed, is written in Chinese"
+      }
+    ],
+    "mocks": {
+      "inference": [
+        {
+          "match": "霓虹城市夜行",
+          "reply": "{\"headline\":\"霓虹夜行\",\"subtitle\":\"城市不眠\",\"tagline\":\"今夏上映\",\"palette\":[\"#d94f8a\",\"#4fb3c9\",\"#e8c14f\"],\"motif\":\"grid\",\"scene\":\"a night city street with neon signs under a starfield and a grid horizon\"}"
+        }
+      ]
+    }
+  }
+}

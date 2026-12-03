@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.mops/
+.old/
+.platform/
+.pnpm-store/
+.cache/
+.icp/
+/deployed/
+
+# .kiro/ is deliberately NOT ignored: the specs and steering docs under it are
+# part of the Kiroween submission and judges read them in the repository.

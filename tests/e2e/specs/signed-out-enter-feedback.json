@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "spec": {
+    "id": "signed-out-enter-feedback",
+    "kind": "interactive",
+    "goal": "Pressing Enter in the idea field starts a print and ends with a poster or a readable jam",
+    "requirementIndexes": [
+      6
+    ],
+    "acceptanceCriteriaIndexes": [
+      8
+    ],
+    "steps": [
+      "Type 一座电视塔，类似东方明珠塔 into the What's the feature? field and press Enter"
+    ],
+    "checks": [
+      {
+        "afterStep": 0,
+        "expectRole": {
+          "role": "button",
+          "name": "Print"
+        }
+      },
+      {
+        "afterStep": 0,
+        "expectText": "Midnight Poster Press"
+      }
+    ]
+  }
+}

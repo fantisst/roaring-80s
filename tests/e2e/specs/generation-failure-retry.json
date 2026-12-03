@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "spec": {
+    "id": "generation-failure-retry",
+    "kind": "interactive",
+    "goal": "When the AI returns no usable poster copy the printer jams with a readable message and Retry tries again",
+    "requirementIndexes": [
+      9,
+      10,
+      11
+    ],
+    "acceptanceCriteriaIndexes": [
+      4,
+      5
+    ],
+    "steps": [
+      "Type moon disco into the What's the feature? field and press Print",
+      "Press Retry"
+    ],
+    "checks": [
+      {
+        "afterStep": 0,
+        "expectText": "Paper jam"
+      },
+      {
+        "afterStep": 0,
+        "expectRole": {
+          "role": "button",
+          "name": "Retry"
+        }
+      },
+      {
+        "afterStep": 1,
+        "expectText": "Paper jam"
+      }
+    ],
+    "mocks": {
+      "inference": [
+        {
+          "match": "moon disco",
+          "reply": "no poster today"
+        }
+      ]
+    }
+  }
+}
